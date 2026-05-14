@@ -1,0 +1,15 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: job-recorrencia-assinaturas
+  title: Job de Cobrança Recorrente
+  description: Processo batch que roda de madrugada avaliando quais planos de manutenção vencem no dia.
+  tags: [java, cron, batch]
+spec:
+  type: service
+  lifecycle: production
+  owner: group:squad-billing
+  system: billing-gateway
+  dependsOn:
+    - resource:db-financeiro-oracle
